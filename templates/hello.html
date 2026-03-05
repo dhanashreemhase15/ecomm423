@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+</head>
+<body>
+    <h1>Templates as Response</h1>
+    <img src="{% static 'images/apple.png' %}" width="200px" height="200px" alt="" />
+    <h4>{{greet}}</h4>
+    <!-- <p>Value of a: {{a}}</p> -->
+    {% comment %}
+    <p>Value of b: {{b}}</p>
+    {% if a > b %}
+        <p>{{a}} is greater</p>
+    {% else %}
+        <p>{{b}} is greater</p>
+    {% endif %}
+    <P>{{l}}</P>
+    {% for x in l %}
+        {{x}} <br/>
+    {% endfor %}
+    {% endcomment %}
+    <p>{{products}}</p>
+    {% for x in products %}
+        <strong>Sr. No:</strong>{{forloop.counter}}<br/>
+        <strong>Name:</strong>{{x.name}}<br/>
+        <strong>Category:</strong>{{x.cat}}<br/>
+        <strong>Price:</strong>{{x.price}}
+        <hr/>
+
+    {% endfor %}
+
+    <button onclick="greet()">Click me</button>
+
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

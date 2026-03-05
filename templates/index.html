@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block 'main' %}
+        <!-- main content start-->
+        <div class="row mt-4">
+            <div class="col-md-4 bg-light">
+                <h5>Filter By Category</h5>
+                <hr>
+                <p><a href="/" class="anchor">All</a></p>
+                <p><a href="/catfilter/1" class="anchor">By Mobile</a></p>
+                <p><a href="/catfilter/2" class="anchor">By Shoes</a></p>
+                <p><a href="/catfilter/3" class="anchor">By Clothes</a></p>
+                <h5>Filter By Price Range</h5><hr>
+                <form action="/range">
+                    <div class="mb-3">
+                        <label for="input1" class="form-label">Min Value:</label>
+                        <input type="number" name="min" class="form-control" id="input1" placeholder="Minimum Value">
+                    </div><!-- min value-->
+                    <div class="mb-3">
+                        <label for="input2" class="form-label">Max Value:</label>
+                        <input type="number" name="max" class="form-control" id="input2" placeholder="Maximum Value">
+                    </div><!-- max value-->
+                    <div class="mb-3">
+                        <input type="submit" class="btn btn-warning" value="save" />
+                    </div>
+                </form>
+                <h5>Sort By Price</h5><hr>
+                <p><a href="/sort/0" class="anchor">High to Low</a></p>
+                <p><a href="/sort/1" class="anchor">Low to High</a></p>
+            </div><!-- filter div end-->
+            <div class="col-md-8">
+                <div class="row">
+                    {% for x in products %}
+                    <div class="col-md-4 mt-3">
+                        <div class="card" style="width: 100%;">
+                        <img src="{{x.pimage.url}}" width="100%" height="210px" class="card-img-top" alt="...">
+                        <div class="card-body">
+                            <h5 class="card-title">{{x.name}}</h5>
+                            <p class="card-text">Rs. {{x.price}}</p>
+                            {% if x.cat == 1 %}
+                            <p class="card-text"> Mobile</p>
+                            {% elif x.cat == 2 %}
+                            <p class="card-text"> Shoes</p>
+                            {% else %}
+                            <p class="card-text"> clothes</p>
+                            {% endif %}
+                            <a href="/pdetails/{{x.id}}" class="btn btn-warning">See Details</a>
+                        </div>
+                        </div>
+                    </div><!-- product 1 end-->
+                    {% endfor %}
+                    
+                </div>
+            </div><!-- product div end-->
+        </div>
+        <!-- main content end-->
+{% endblock 'main' %}

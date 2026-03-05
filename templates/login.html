@@ -1,0 +1,46 @@
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login page</title>
+    <link href="{% static 'asset/css/bootstrap.min.css' %}" rel="stylesheet"/>
+</head> 
+<body>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 shadow mt-4 mx-auto p-4">
+                <h2>Login</h2>
+                {% if errmsg %}
+                <div class="alert alert-danger">
+                    {{errmsg}}
+                </div>
+                {% endif %}
+                {% if success %}
+                <div class="alert alert-success">
+                    {{success}}
+                </div>
+                {% endif %}
+                <form method="POST" action="/login">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="input1" class="form-label">Username:</label>
+                        <input type="email" name ="uname" class="form-control" id="input1" placeholder="Enter Username" >
+                    </div><!-- username -->
+                    <div class="mb-3">
+                        <label for="input2" class="form-label">Password:</label>
+                        <input type="password" name="upass" class="form-control" id="input2" placeholder="Enter Password">
+                    </div><!-- password -->
+                    <div class="mb-3">
+                        <input type="submit" class="btn btn-warning" value="Login" />
+                        Not User ?? <a href="/register">Register</a>
+                        <br>
+                        <a href="/">HOME</a>
+                    </div>
+                </form>
+            </div>
+        </div><!-- row div end-->
+    </div><!-- container div end-->
+    <script src="{% static 'asset/js/bootstrap.min.js' %}"></script>    
+</body>
+</html>

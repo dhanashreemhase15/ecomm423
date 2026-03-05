@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block 'main' %}
+
+<!-- main content starts-->
+        <div class="row mt-4">
+            <div class="col-md-9">
+                <h5 class="bg-warning p-2 text-white">Customer Details</h5>
+                {% for x in products %}
+                    {% if forloop.counter == 1 %}
+                    <p><strong>Name:</strong>{{x.uid.username}}</p>
+                    <p><strong>Mobile:</strong>9999999999</p>
+                    <p><strong>Email:</strong>{{x.uid.username}}</p>
+                    {% endif %}
+                {% endfor %}
+                <h5 class="bg-warning p-2 text-white">Product Details</h5>
+                {% for x in products %}
+                <div class="row mt-2">
+                    <div class="col-md-4">
+                        <img src="{{x.pid.pimage.url}}" alt="" width="100%"height="" />
+                    </div>
+                    <div class="col-md-8">
+                        <p><strong>Product Name:</strong>{{x.pid.name}}</p>
+                        <p><strong>Product Price:</strong>RS.{{x.pid.price}}</p>
+                        {% if x.pid.cat == 1 %}
+                            <p><strong>Product Category:</strong>Mobile</p>
+                        {% elif x.pid.cat == 2 %}
+                            <p><strong>Product Category:</strong>Shoes</p>
+                        {% else %}
+                            <p><strong>Product Category:</strong>Clothes</p>
+                        {% endif %}
+                        <a href="/updateqty/0/{{x.id}}" class="btn btn-danger">-</a>
+                        <input type="number" value="{{x.qty}}" readonly/>
+                        <a href="/updateqty/1/{{x.id}}" class="btn btn-success">+</a>
+                        <br/>
+                        <!-- <a href="#" class="btn btn-warning">Remove</a> -->
+                    </div>
+                </div><!-- product detials row div end-->
+                {% endfor %}
+            </div><!-- customer and product details div end-->
+            <div class="col-md-3">
+                <h5 class="bg-warning p-2 text-white">Total Amount</h5>
+                <p><strong>Total({{n}} items):</strong>Rs.{{total}}</p>
+                <hr>
+                <p><strong>Total Amount:</strong>Rs.{{total}}</p>
+                <a href="/makepayment" class="btn btn-warning">Make Payment</a>
+            </div><!-- total amount div end-->
+        </div>
+        <!-- main content end-->
+{% endblock 'main' %}
